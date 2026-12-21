@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nexus Labs">
+  <title>Nexus Labs — app icon, black tile</title>
+  <rect width="64" height="64" rx="13" fill="#0A0A0A"/>
+  <path fill="#FFFFFF" d="M10 10h12L42 34v-24h12v44h-12L22 30v24H10z"/>
+  <path fill="#3B82F6" d="M22 10l20 24v20L22 30z"/>
+</svg>

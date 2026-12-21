@@ -1,0 +1,54 @@
+# Version control
+.git/
+
+# Local environment and credentials
+.env*
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Node modules
+node_modules/
+
+# Build output and caches
+dist/
+build/
+.cache/
+.vite/
+.next/
+.astro/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+
+# Rust build output
+target/
+
+# Local tools and QA captures
+.claude/
+.gemini/
+.opencode/
+screenshots/
+clients/dr-gertrude-wellness/
+
+# Temp files
+.tmp_*
+nexus-hub-backup.tar

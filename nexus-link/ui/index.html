@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nexus Link</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">N</span>
+      <div>
+        <strong>Nexus Link</strong>
+        <span>Workstation companion</span>
+      </div>
+    </div>
+    <span class="status" id="statusPill" data-state="offline"><span class="dot"></span><span id="statusText">Starting…</span></span>
+  </header>
+
+  <p class="notice" id="envNotice" hidden>
+    This window is shown outside Nexus Link. Controls are disabled and no status is
+    simulated.
+  </p>
+
+  <section class="card">
+    <h2>This workstation</h2>
+    <dl class="facts">
+      <div><dt>Device</dt><dd id="factDevice">—</dd></div>
+      <div><dt>Registered</dt><dd id="factRegistered">—</dd></div>
+      <div><dt>Approved</dt><dd id="factApproved">—</dd></div>
+      <div><dt>Last heartbeat</dt><dd id="factHeartbeat">—</dd></div>
+    </dl>
+    <p class="message" id="statusMessage">Reading state…</p>
+  </section>
+
+  <section class="card">
+    <h2>Connection</h2>
+    <form id="settingsForm">
+      <label for="apiBase">Dev Hub API address</label>
+      <input id="apiBase" type="url" placeholder="http://127.0.0.1:8787" autocomplete="off" spellcheck="false" />
+      <label for="deviceName">Workstation name</label>
+      <input id="deviceName" type="text" maxlength="80" autocomplete="off" />
+      <p class="hint">The API address is not a secret. The device credential is stored in the
+        Windows Credential Manager, never in this window or a file.</p>
+      <div class="actions">
+        <button class="btn btn-quiet" type="submit">Save</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Enrol this computer</h2>
+    <p class="hint">In Nexus Dev Hub, open Devices → Register a workstation, then paste the
+      one-time token here.</p>
+    <form id="enrollForm">
+      <label for="enrollToken">Enrolment token</label>
+      <input id="enrollToken" type="text" placeholder="nde_…" autocomplete="off" spellcheck="false" />
+      <div class="actions">
+        <button class="btn" type="submit">Connect workstation</button>
+      </div>
+    </form>
+    <p class="error" id="enrollError" role="alert" hidden></p>
+  </section>
+
+  <section class="card">
+    <h2>View-only requests</h2>
+    <p class="hint">Approving records a local permission decision. No screen is captured or
+      streamed in this milestone.</p>
+    <ul class="requests" id="requests">
+      <li class="empty">No pending requests.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Behaviour</h2>
+    <label class="check">
+      <input type="checkbox" id="autostart" />
+      <span>Start Nexus Link with Windows, in the tray</span>
+    </label>
+    <p class="hint">Off by default. The tray icon is always visible while Nexus Link runs;
+      it never hides itself.</p>
+    <div class="actions">
+      <button class="btn btn-quiet" type="button" id="openDashboard">Open Dev Hub</button>
+      <button class="btn btn-danger" type="button" id="disconnect">Disconnect</button>
+    </div>
+    <p class="message" id="milestoneNote"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

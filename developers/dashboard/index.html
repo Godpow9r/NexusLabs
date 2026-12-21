@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Our Space — Nexus Labs</title>
+<meta name="description" content="A private personal workspace for Chifundo and Denzel at Nexus Labs." />
+<meta name="theme-color" content="#071411" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.svg" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/developers/dashboard/workspace.css" />
+</head>
+<body class="nd-body">
+<a class="nd-skip" href="#nd-main">Skip to workspace content</a>
+
+<div class="nd-shell" id="ndShell">
+  <aside class="nd-side" id="ndSide">
+    <div class="nd-side-head">
+      <a class="brand" href="/" aria-label="Nexus Labs home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">Nexus<strong>Labs</strong></span>
+      </a>
+      <span class="nd-product">Our workspace</span>
+    </div>
+
+    <nav class="nd-nav" aria-label="Our space">
+      <p class="nd-nav-label">Our space</p>
+      <a href="#/overview" data-route="overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>
+        Our Space
+      </a>
+      <a href="#/projects" data-route="projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h3.4l2 2h7.6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></svg>
+        Projects
+      </a>
+      <a href="#/conversations" data-route="conversations">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a7.5 7.5 0 0 1-10.9 6.7L4 19.5l1.2-4.2A7.5 7.5 0 1 1 20.5 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+        Chat
+      </a>
+      <a href="#/shared" data-route="shared">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+        Shared Work
+      </a>
+      <a href="#/activity" data-route="activity">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h4l2.5-6 4 12 2.5-6h4"/></svg>
+        Activity
+      </a>
+    </nav>
+
+    <div class="nd-side-foot">
+      <p class="nd-side-for" id="ndSideFor">Our workspace</p>
+      <a class="nd-settings-link" href="#/settings" data-route="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        Settings
+      </a>
+      <a class="nd-public-link" href="/">
+        <span aria-hidden="true">←</span> Public Nexus Labs website
+      </a>
+      <div class="nd-user">
+        <span class="nd-avatar" id="ndAvatar" aria-hidden="true">–</span>
+        <div class="nd-user-copy">
+          <strong id="ndUserName">Checking session…</strong>
+          <span id="ndUserRole">—</span>
+        </div>
+        <button class="nd-icon-btn" id="ndSignOut" type="button" title="Sign out" aria-label="Sign out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5h3.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="nd-main">
+    <header class="nd-top">
+      <button class="nd-menu-btn" id="ndMenuBtn" type="button" aria-expanded="false" aria-controls="ndSide" aria-label="Open workspace menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nd-top-copy">
+        <h1 id="ndTitle" tabindex="-1">Our Space</h1>
+        <p id="ndSubtitle">What we're working on together</p>
+      </div>
+      <div class="nd-top-actions">
+        <a class="nd-top-search" href="#/search" aria-label="Search our workspace">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg>
+          <span>Search</span>
+        </a>
+        <span class="nd-api-status" id="ndApiStatus" data-state="connecting">Connecting</span>
+      </div>
+    </header>
+
+    <div class="nd-alert" id="ndAlert" role="alert" hidden>
+      <span id="ndAlertText">Cannot reach the Developer API.</span>
+      <button type="button" id="ndAlertRetry">Retry</button>
+    </div>
+
+    <main class="nd-content" id="nd-main">
+
+      <!-- Our Space ------------------------------------------------------ -->
+      <section class="nd-view" data-view="overview" id="nd-view-overview">
+        <div id="ovRoot">
+          <section class="nd-card"><div class="nd-skeleton"><span></span><span></span><span></span></div></section>
+        </div>
+      </section>
+
+      <!-- Projects ------------------------------------------------------- -->
+      <section class="nd-view" data-view="projects" id="nd-view-projects" hidden>
+        <div id="pjRoot"></div>
+      </section>
+
+      <!-- Project workspace ---------------------------------------------- -->
+      <section class="nd-view" data-view="project" id="nd-view-project" hidden>
+        <div id="pdRoot"></div>
+      </section>
+
+      <!-- Chat ----------------------------------------------------------- -->
+      <section class="nd-view" data-view="conversations" id="nd-view-conversations" hidden>
+        <div id="cvRoot"></div>
+      </section>
+
+      <!-- Conversation --------------------------------------------------- -->
+      <section class="nd-view" data-view="conversation" id="nd-view-conversation" hidden>
+        <div id="cdRoot"></div>
+      </section>
+
+      <!-- Shared Work ---------------------------------------------------- -->
+      <section class="nd-view" data-view="shared" id="nd-view-shared" hidden>
+        <div id="pvRoot"></div>
+      </section>
+
+      <!-- Activity ------------------------------------------------------- -->
+      <section class="nd-view" data-view="activity" id="nd-view-activity" hidden>
+        <div id="acRoot"></div>
+      </section>
+
+      <!-- Search --------------------------------------------------------- -->
+      <section class="nd-view" data-view="search" id="nd-view-search" hidden>
+        <div id="srRoot"></div>
+      </section>
+
+      <!-- Computers ------------------------------------------------------ -->
+      <section class="nd-view" data-view="devices" id="nd-view-devices" hidden>
+        <a class="nd-back" href="#/settings"><span aria-hidden="true">←</span> Settings</a>
+        <section class="nd-card" style="margin-top:10px;">
+          <header class="nd-card-head">
+            <div>
+              <h2>Connected computers</h2>
+              <p>Computers that use Nexus Link for this workspace. A connected computer lets you share previews.</p>
+            </div>
+            <button class="nd-btn" id="ndEnrollOpen" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              Connect this computer
+            </button>
+          </header>
+
+          <div class="nd-table-wrap">
+            <table class="nd-table">
+              <thead>
+                <tr>
+                  <th scope="col">Computer</th>
+                  <th scope="col">Connection</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Last seen</th>
+                  <th scope="col"><span class="nd-sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="ndDeviceRows">
+                <tr>
+                  <td colspan="5">
+                    <div class="nd-skeleton"><span></span><span></span><span></span></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <details class="nd-adv">
+            <summary>Advanced settings</summary>
+            <p class="nd-hint">
+              A computer shows as online after a Nexus Link heartbeat within
+              <span id="ndOnlineWindow">90</span> seconds. "Not set up yet" means no code has
+              been entered in Nexus Link on that computer. Status is always read live from Nexus.
+            </p>
+          </details>
+        </section>
+      </section>
+
+      <!-- Computer detail ------------------------------------------------ -->
+      <section class="nd-view" data-view="device" id="nd-view-device" hidden>
+        <a class="nd-back" href="#/devices"><span aria-hidden="true">←</span> All computers</a>
+
+        <div class="nd-device-head">
+          <div>
+            <p class="nd-label">Computer</p>
+            <h2 id="dvName">Loading computer…</h2>
+            <p id="dvOwner">—</p>
+          </div>
+          <div class="nd-device-actions">
+            <span class="nd-chip" id="dvStatus" data-state="unavailable">Loading</span>
+            <button class="nd-btn nd-btn-sm" id="dvApprove" type="button" hidden>Approve computer</button>
+            <button class="nd-btn nd-btn-sm nd-btn-danger" id="dvRevoke" type="button" hidden>Remove access</button>
+            <button class="nd-btn nd-btn-sm nd-btn-quiet" id="dvReset" type="button" hidden>Start over</button>
+          </div>
+        </div>
+
+        <div class="nd-grid nd-grid-2" style="margin-top: 18px;">
+          <section class="nd-card">
+            <header class="nd-card-head">
+              <div><h2>Connection</h2><p>How this computer is set up right now.</p></div>
+            </header>
+            <dl class="nd-dl" id="dvFacts">
+              <div class="nd-skeleton"><span></span><span></span><span></span></div>
+            </dl>
+            <details class="nd-adv">
+              <summary>Technical details</summary>
+              <dl class="nd-dl" id="dvTech"></dl>
+            </details>
+          </section>
+
+          <section class="nd-card nd-card-lock">
+            <header class="nd-card-head">
+              <div><h2>View-only access</h2><p>Screen viewing is the only access this computer can ever be asked for.</p></div>
+              <span class="nd-chip nd-chip-planned" id="dvTransportTag">Not available yet</span>
+            </header>
+            <ul class="nd-perms" id="dvPerms"></ul>
+            <div class="nd-request-row">
+              <button class="nd-btn" id="dvRequest" type="button">Request view-only session</button>
+              <p class="nd-hint">
+                The person at the computer must approve every request. Screen sharing isn't
+                available in this version — a request is only recorded.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <section class="nd-card" style="margin-top: 16px;">
+          <header class="nd-card-head">
+            <div>
+              <h2>Access requests</h2>
+              <p>Requests to view this computer's screen. Nothing is streamed in this version.</p>
+            </div>
+            <span class="nd-chip" id="dvPending">No pending requests</span>
+          </header>
+          <ul class="nd-requests" id="dvRequests">
+            <li>Loading requests…</li>
+          </ul>
+        </section>
+
+        <details class="nd-adv nd-card nd-adv-card">
+          <summary>What this computer can never do</summary>
+          <ul class="nd-denied">
+            <li>No remote mouse control.</li>
+            <li>No remote keyboard control.</li>
+            <li>No running commands on the computer.</li>
+            <li>No open access to files.</li>
+            <li>No session starts without approval on the computer itself.</li>
+            <li>The owner can end any session at any time.</li>
+            <li>The owner can remove this computer's access immediately.</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- Settings ------------------------------------------------------- -->
+      <section class="nd-view" data-view="settings" id="nd-view-settings" hidden>
+        <div class="nd-grid nd-grid-2">
+          <section class="nd-card">
+            <header class="nd-card-head"><div><h2>Your account</h2><p>One personal account each — just the two of us.</p></div></header>
+            <dl class="nd-dl" id="stAccount">
+              <div><dt>Name</dt><dd>—</dd></div>
+              <div><dt>Email</dt><dd>—</dd></div>
+              <div><dt>Role</dt><dd>—</dd></div>
+            </dl>
+
+            <form class="nd-form" id="stPasswordForm" style="margin-top: 18px;" novalidate>
+              <h2 class="nd-form-title">Change password</h2>
+              <div class="nd-field">
+                <label for="stCurrentPassword">Current password</label>
+                <input id="stCurrentPassword" type="password" autocomplete="current-password" required />
+              </div>
+              <div class="nd-form-row">
+                <div class="nd-field">
+                  <label for="stNewPassword">New password</label>
+                  <input id="stNewPassword" type="password" autocomplete="new-password" minlength="12" required />
+                </div>
+                <div class="nd-field">
+                  <label for="stConfirmPassword">Repeat new password</label>
+                  <input id="stConfirmPassword" type="password" autocomplete="new-password" minlength="12" required />
+                </div>
+              </div>
+              <p class="nd-hint">Use at least 12 characters. Changing it signs out every other browser.</p>
+              <button class="nd-btn" id="stPasswordSubmit" type="submit">Update password</button>
+            </form>
+          </section>
+
+          <section class="nd-card">
+            <header class="nd-card-head"><div><h2>Us two</h2><p>People with access to our workspace. Invitation only.</p></div></header>
+            <ul class="nd-members" id="stMembers">
+              <li>Loading members…</li>
+            </ul>
+
+            <form class="nd-form" id="stInviteForm" style="margin-top: 16px;" novalidate hidden>
+              <div class="nd-form-row">
+                <div class="nd-field">
+                  <label for="stInviteEmail">Invite a founder</label>
+                  <input id="stInviteEmail" type="email" autocomplete="off" placeholder="name@example.com" required />
+                </div>
+                <div class="nd-field">
+                  <label for="stInviteRole">Role</label>
+                  <select id="stInviteRole">
+                    <option value="developer">Developer</option>
+                    <option value="owner">Owner</option>
+                  </select>
+                </div>
+              </div>
+              <button class="nd-btn nd-btn-quiet" type="submit">Create invitation</button>
+            </form>
+
+            <div id="stInviteResult" hidden></div>
+
+            <h3 class="nd-form-title" style="margin-top: 18px;">Open invitations</h3>
+            <ul class="nd-rows" id="stInvites">
+              <li><span class="nd-rows-copy"><span>Loading invitations…</span></span></li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="nd-grid nd-grid-2" style="margin-top: 16px;">
+          <section class="nd-card">
+            <header class="nd-card-head">
+              <div><h2>Signed-in browsers</h2><p>Ending a session signs that browser out right away.</p></div>
+              <button class="nd-btn nd-btn-quiet nd-btn-sm" id="stRefreshSessions" type="button">Refresh</button>
+            </header>
+            <ul class="nd-rows" id="stSessions">
+              <li><span class="nd-rows-copy"><span>Loading sessions…</span></span></li>
+            </ul>
+          </section>
+
+          <section class="nd-card">
+            <header class="nd-card-head">
+              <div><h2>Computers</h2><p>Computers that can share previews for us. Connect one once and it stays ready.</p></div>
+              <a class="nd-btn nd-btn-quiet nd-btn-sm" href="#/devices">Manage computers</a>
+            </header>
+            <ul class="nd-rows" id="stCredentials">
+              <li><span class="nd-rows-copy"><span>Loading computers…</span></span></li>
+            </ul>
+          </section>
+        </div>
+
+        <details class="nd-adv nd-card nd-adv-card" style="margin-top: 16px;">
+          <summary>Advanced settings</summary>
+          <dl class="nd-dl">
+            <div><dt>API address</dt><dd class="nd-mono" id="stApiBase">same origin</dd></div>
+            <div><dt>Browser session</dt><dd id="stSessionInfo">—</dd></div>
+            <div><dt>Screen sharing</dt><dd>Not available yet</dd></div>
+            <div><dt>Live preview sharing</dt><dd>Available through Nexus Link</dd></div>
+            <div><dt>Nexus Intelligence</dt><dd>Under development — no project memory is generated</dd></div>
+          </dl>
+          <p class="nd-hint" style="margin-top: 12px;">
+            The server checks your session and role on every request. This page can't grant access by itself.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="nd-foot">
+      <span>Nexus Labs · Our workspace</span>
+      <span><span id="ndFootTime">—</span></span>
+    </footer>
+  </div>
+</div>
+
+<!-- Connect this computer ------------------------------------------------ -->
+<dialog class="nd-dialog" id="ndEnrollDialog" aria-labelledby="ndEnrollTitle">
+  <div class="nd-dialog-head">
+    <div>
+      <h2 id="ndEnrollTitle">Connect this computer</h2>
+      <p>Create a one-time code, then enter it in Nexus Link on the computer you want to connect.</p>
+    </div>
+    <button class="nd-icon-btn" type="button" data-close="ndEnrollDialog" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="nd-dialog-body">
+    <ol class="nd-steps">
+      <li>Create your one-time code below.</li>
+      <li>Open Nexus Link on that computer and enter the code.</li>
+      <li>Approve the computer in Settings → Computers.</li>
+    </ol>
+    <div class="nd-field">
+      <label for="ndEnrollDevice">Computer</label>
+      <select id="ndEnrollDevice">
+        <option value="">New computer…</option>
+      </select>
+    </div>
+    <div class="nd-field" id="ndEnrollNameField">
+      <label for="ndEnrollName">Name this computer</label>
+      <input id="ndEnrollName" type="text" maxlength="80" placeholder="e.g. Studio laptop" />
+    </div>
+    <p class="nd-hint">
+      The code works once and expires in 15 minutes. It is not a password. After Nexus Link
+      connects, approve the computer in Settings → Computers before it can share previews.
+    </p>
+    <div class="nd-error nd-alert" id="ndEnrollError" role="alert" hidden style="margin: 0;"></div>
+    <div id="ndEnrollResult" hidden></div>
+  </div>
+  <div class="nd-dialog-foot">
+    <button class="nd-btn nd-btn-quiet" type="button" data-close="ndEnrollDialog">Close</button>
+    <button class="nd-btn" id="ndEnrollSubmit" type="button">Create code</button>
+  </div>
+</dialog>
+
+<!-- New project ------------------------------------------------------------ -->
+<dialog class="nd-dialog" id="pjCreateDialog" aria-labelledby="pjCreateTitle">
+  <div class="nd-dialog-head">
+    <div>
+      <h2 id="pjCreateTitle">Start a project</h2>
+      <p>A shared space for the two of us: conversations, files, previews and decisions.</p>
+    </div>
+    <button class="nd-icon-btn" type="button" data-close="pjCreateDialog" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <form id="pjCreateForm" data-form="project-create" novalidate>
+    <div class="nd-dialog-body">
+      <div class="nd-field">
+        <label for="pjName">Name</label>
+        <input id="pjName" type="text" maxlength="80" required placeholder="e.g. Atlas Launch" />
+      </div>
+      <div class="nd-field">
+        <label for="pjVision">What is this project for?</label>
+        <textarea id="pjVision" rows="3" maxlength="2000" required placeholder="What should this project achieve?"></textarea>
+      </div>
+      <div class="nd-field">
+        <label for="pjDesc">A short description (optional)</label>
+        <textarea id="pjDesc" rows="2" maxlength="2000" placeholder="One sentence for the project card"></textarea>
+      </div>
+      <fieldset class="nd-field nd-fieldset">
+        <legend>Who's working on it?</legend>
+        <div id="pjCollaborators" class="nd-checks"></div>
+      </fieldset>
+      <div class="nd-error nd-alert" id="pjCreateError" role="alert" hidden style="margin: 0;"></div>
+    </div>
+    <div class="nd-dialog-foot">
+      <button class="nd-btn nd-btn-quiet" type="button" data-close="pjCreateDialog">Cancel</button>
+      <button class="nd-btn" id="pjCreateSubmit" type="submit">Start project</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- New chat --------------------------------------------------------------- -->
+<dialog class="nd-dialog" id="cvCreateDialog" aria-labelledby="cvCreateTitle">
+  <div class="nd-dialog-head">
+    <div>
+      <h2 id="cvCreateTitle">New chat</h2>
+      <p>A private note is visible only to you. A shared chat includes the people you choose.</p>
+    </div>
+    <button class="nd-icon-btn" type="button" data-close="cvCreateDialog" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <form id="cvCreateForm" data-form="conversation-create" novalidate>
+    <div class="nd-dialog-body">
+      <div class="nd-field">
+        <label for="cvTitle">Title</label>
+        <input id="cvTitle" type="text" maxlength="120" required placeholder="e.g. Launch checklist" />
+      </div>
+      <div class="nd-form-row">
+        <div class="nd-field">
+          <label for="cvVisibility">Who can see it?</label>
+          <select id="cvVisibility">
+            <option value="shared">Shared — people I choose</option>
+            <option value="private">Private — only me</option>
+          </select>
+        </div>
+        <div class="nd-field">
+          <label for="cvProject">Project (optional)</label>
+          <select id="cvProject">
+            <option value="">No project</option>
+          </select>
+        </div>
+      </div>
+      <div class="nd-field" id="cvParticipantsField">
+        <span class="nd-field-legend">People</span>
+        <div id="cvParticipants" class="nd-checks"></div>
+      </div>
+      <p class="nd-hint" id="cvPrivateNote" hidden>Private chats are visible only to you.</p>
+      <div class="nd-error nd-alert" id="cvCreateError" role="alert" hidden style="margin: 0;"></div>
+    </div>
+    <div class="nd-dialog-foot">
+      <button class="nd-btn nd-btn-quiet" type="button" data-close="cvCreateDialog">Cancel</button>
+      <button class="nd-btn" id="cvCreateSubmit" type="submit">Start chat</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Confirm --------------------------------------------------------------- -->
+<dialog class="nd-dialog nd-dialog-sm" id="ndConfirmDialog" aria-labelledby="ndConfirmTitle">
+  <div class="nd-dialog-head">
+    <div>
+      <h2 id="ndConfirmTitle">Confirm</h2>
+      <p id="ndConfirmBody">Are you sure?</p>
+    </div>
+  </div>
+  <div class="nd-dialog-foot">
+    <button class="nd-btn nd-btn-quiet" type="button" id="ndConfirmCancel">Cancel</button>
+    <button class="nd-btn nd-btn-danger" type="button" id="ndConfirmOk">Confirm</button>
+  </div>
+</dialog>
+
+<div class="nd-toasts" id="ndToasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="/developers/shared/dev-api.js" defer></script>
+<script src="/developers/dashboard/workspace.js" defer></script>
+</body>
+</html>

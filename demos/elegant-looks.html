@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Elegant Looks — Hair &amp; Beauty Studio (demo)</title>
+<meta name="description" content="Elegant Looks hair and beauty studio — a small business website demo by Nexus Labs, with service menu, price list, opening hours and WhatsApp booking." />
+<meta name="theme-color" content="#fbf7f2" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23a9765a'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" />
+<style>
+  :root {
+    --bg: #fbf7f2;
+    --bg-2: #f4ece3;
+    --surface: #ffffff;
+    --ink: #2d2622;
+    --ink-2: #54483f;
+    --muted: #857a70;
+    --line: rgba(45, 38, 34, 0.12);
+    --accent: #a9765a;
+    --accent-dark: #8d5f47;
+    --wa: #25d366;
+    --gutter: clamp(18px, 4vw, 36px);
+    --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+    font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  h1, h2, h3, p, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .container { width: 100%; max-width: 1080px; margin-inline: auto; padding-inline: var(--gutter); }
+
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.18; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.2rem, 1.3rem + 4vw, 4rem); }
+  h2 { font-size: clamp(1.7rem, 1.15rem + 2.2vw, 2.6rem); }
+  h3 { font-size: 1.2rem; }
+  .eyebrow {
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+  }
+
+  /* Demo bar */
+  .demo-bar { background: var(--ink); color: #f6efe9; }
+  .demo-bar-inner {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding-block: 10px; font-size: 0.84rem;
+  }
+  .demo-bar a { color: rgba(246, 239, 233, 0.78); display: inline-flex; gap: 7px; align-items: center; }
+  .demo-bar a:hover { color: #fff; }
+  .demo-tag {
+    font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600;
+    border: 1px solid rgba(246, 239, 233, 0.3); border-radius: 999px; padding: 3px 10px;
+  }
+  .demo-bar .spacer { margin-left: auto; }
+
+  /* Header */
+  .site-head {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(251, 247, 242, 0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .head-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 70px; }
+  .logo { font-family: var(--serif); font-size: 1.3rem; letter-spacing: 0.02em; }
+  .logo em { font-style: italic; color: var(--accent); }
+  .head-nav { display: flex; align-items: center; gap: 26px; }
+  .head-nav a { font-size: 0.88rem; color: var(--ink-2); transition: color .18s ease; position: relative; }
+  .head-nav a:hover { color: var(--accent); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    padding: 13px 22px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--ink); font: inherit; font-weight: 600;
+    font-size: 0.9rem; line-height: 1; cursor: pointer; white-space: nowrap;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-dark { background: var(--ink); color: #f8f3ee; border-color: transparent; }
+  .btn-dark:hover { background: #40352e; }
+  .btn-line { border-color: rgba(45, 38, 34, .28); }
+  .btn-line:hover { border-color: var(--ink); }
+  .btn-wa { background: var(--wa); border-color: transparent; color: #04240f; font-weight: 700; box-shadow: 0 12px 26px -14px rgba(37, 211, 102, .7); }
+  .btn-wa:hover { background: #1ebe5b; }
+  .btn .ico { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .btn-lg { padding: 16px 26px; font-size: 0.97rem; }
+  .btn-sm { padding: 10px 16px; font-size: 0.84rem; }
+
+  /* Hero */
+  .hero { padding: clamp(38px, 6vw, 76px) 0 clamp(46px, 7vw, 88px); position: relative; overflow: hidden; }
+  .hero-inner { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 5vw, 60px); align-items: center; }
+  .hero-copy h1 { margin: 16px 0 20px; }
+  .hero-copy h1 em { font-style: italic; color: var(--accent); }
+  .hero-copy p { color: var(--ink-2); max-width: 46ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px;
+    font-size: 0.84rem; color: var(--muted);
+  }
+  .hero-meta li { display: flex; align-items: center; gap: 8px; }
+  .hero-meta li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+  .hero-art { position: relative; }
+  .hero-art .frame {
+    aspect-ratio: 4 / 5; border-radius: 200px 200px 22px 22px; overflow: hidden;
+    background: linear-gradient(165deg, #e6d3c3, #cfa88a 55%, #a9765a);
+    box-shadow: 0 30px 60px -30px rgba(90, 62, 45, .55);
+    display: grid; place-items: end center; padding-bottom: 10%;
+  }
+  .hero-art .frame::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 28%, rgba(255, 255, 255, .45), transparent 55%);
+  }
+  .hero-art .frame span {
+    position: relative; z-index: 1; font-family: var(--serif); font-size: 1.05rem;
+    color: rgba(255, 255, 255, .92); letter-spacing: .04em;
+  }
+  .hero-badge {
+    position: absolute; left: -14px; bottom: 34px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+    box-shadow: 0 18px 40px -22px rgba(90, 62, 45, .5); font-size: 0.76rem; color: var(--muted);
+  }
+  .hero-badge strong { display: block; font-size: 0.95rem; color: var(--ink); }
+
+  /* Sections */
+  .section { padding: clamp(52px, 7vw, 92px) 0; }
+  .section-alt { background: var(--bg-2); }
+  .section-head { max-width: 620px; margin-bottom: clamp(30px, 4vw, 46px); }
+  .section-head h2 { margin: 12px 0 14px; }
+  .section-head p { color: var(--ink-2); }
+
+  /* Services / price list */
+  .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 clamp(24px, 5vw, 60px); }
+  .menu-item { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+  .menu-head { display: flex; align-items: baseline; gap: 12px; }
+  .menu-head h3 { font-size: 1.12rem; }
+  .menu-head .dots { flex: 1; border-bottom: 1px dotted rgba(45, 38, 34, .28); translate: 0 -5px; }
+  .menu-head .price { font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+  .menu-item p { color: var(--muted); font-size: 0.88rem; max-width: 46ch; }
+  .menu-note { margin-top: 26px; font-size: 0.84rem; color: var(--muted); }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .tile {
+    position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line); display: grid; align-items: end;
+    padding: 14px; font-size: 0.82rem; color: #fff; font-weight: 500;
+  }
+  .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(45, 25, 15, .6)); }
+  .tile span { position: relative; z-index: 1; }
+  .t1 { background: linear-gradient(150deg, #d9b79c, #a9765a); }
+  .t2 { background: linear-gradient(150deg, #cfae9c, #8d5f47); }
+  .t3 { background: linear-gradient(150deg, #e2cab5, #b98a68); }
+  .t4 { background: linear-gradient(150deg, #b99a86, #7b5340); }
+  .t5 { background: linear-gradient(150deg, #e8d7c6, #c19a76); }
+  .t6 { background: linear-gradient(150deg, #c2a48f, #9a6c50); }
+
+  /* Hours + studio */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 56px); align-items: start; }
+  .hours { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); padding: clamp(22px, 3vw, 30px); }
+  .hours h3 { margin-bottom: 16px; }
+  .hours li {
+    display: flex; justify-content: space-between; gap: 16px; padding: 11px 0;
+    border-bottom: 1px dashed var(--line); font-size: 0.92rem; color: var(--ink-2);
+  }
+  .hours li:last-child { border-bottom: 0; }
+  .hours li b { font-weight: 600; color: var(--ink); }
+  .hours .closed { color: var(--muted); }
+  .studio p { color: var(--ink-2); }
+  .studio p + p { margin-top: 14px; }
+  .studio .facts { display: grid; gap: 12px; margin-top: 22px; }
+  .studio .facts li { display: flex; gap: 10px; font-size: 0.92rem; color: var(--ink-2); }
+  .studio .facts li::before { content: "—"; color: var(--accent); }
+
+  /* Booking */
+  .booking { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 5vw, 56px); align-items: center; }
+  .booking-copy p { color: var(--ink-2); margin-top: 14px; }
+  .booking-copy .steps { display: grid; gap: 12px; margin-top: 24px; }
+  .booking-copy .steps li { display: flex; gap: 12px; font-size: 0.92rem; color: var(--ink-2); }
+  .booking-copy .steps b {
+    width: 24px; height: 24px; flex: none; border-radius: 50%; background: rgba(169, 118, 90, .15);
+    color: var(--accent-dark); font-size: 0.78rem; display: grid; place-items: center; margin-top: 2px;
+  }
+
+  .form-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+    padding: clamp(22px, 3.4vw, 34px); box-shadow: 0 30px 60px -34px rgba(90, 62, 45, .4);
+  }
+  .form-card h3 { margin-bottom: 6px; }
+  .form-card > p { color: var(--muted); font-size: 0.88rem; margin-bottom: 22px; }
+  .field { display: grid; gap: 7px; margin-bottom: 16px; }
+  .field label { font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+  .field input, .field select, .field textarea {
+    width: 100%; font: inherit; font-size: 0.94rem; color: var(--ink);
+    background: #fdfbf9; border: 1px solid rgba(45, 38, 34, .18);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .field textarea { resize: vertical; min-height: 82px; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(169, 118, 90, .14);
+  }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-card .btn { width: 100%; margin-top: 6px; }
+  .form-note { margin-top: 14px; font-size: 0.78rem; color: var(--muted); text-align: center; }
+  .form-error {
+    display: none; margin-bottom: 16px; padding: 11px 14px; border-radius: 12px;
+    background: rgba(176, 66, 44, .1); border: 1px solid rgba(176, 66, 44, .3);
+    color: #96402b; font-size: 0.85rem;
+  }
+  .form-error.show { display: block; }
+
+  /* Footer */
+  .foot { background: var(--ink); color: rgba(246, 239, 233, .82); padding: clamp(40px, 6vw, 64px) 0 28px; }
+  .foot-inner { display: grid; gap: 26px; }
+  .foot h4 { font-family: var(--sans); font-size: 0.72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 239, 233, .55); margin: 0 0 14px; }
+  .foot .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 26px; }
+  .foot ul { display: grid; gap: 10px; font-size: 0.9rem; }
+  .foot a:hover { color: #fff; }
+  .foot .logo { color: #fff; margin-bottom: 12px; }
+  .foot p { font-size: 0.86rem; max-width: 34ch; }
+  .foot-base {
+    border-top: 1px solid rgba(246, 239, 233, .16); padding-top: 22px;
+    display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between;
+    font-size: 0.8rem; color: rgba(246, 239, 233, .6);
+  }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .65s cubic-bezier(.22,1,.36,1); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-art { max-width: 420px; }
+    .hero-art .frame { aspect-ratio: 1 / 1; border-radius: 160px 160px 20px 20px; }
+    .split, .booking { grid-template-columns: 1fr; }
+    .head-nav { display: none; }
+  }
+  @media (max-width: 520px) {
+    .hero-actions .btn { width: 100%; }
+    .two { grid-template-columns: 1fr; }
+    .hero-badge { left: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <div class="container demo-bar-inner">
+    <a href="../index.html"><span aria-hidden="true">←</span> Back to Nexus Labs</a>
+    <span class="demo-tag">Demo site</span>
+    <span class="spacer"></span>
+    <a href="../index.html#work">Built by Nexus Labs</a>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="container head-inner">
+    <a class="logo" href="#top">Elegant <em>Looks</em></a>
+    <nav class="head-nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#studio">Studio</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" data-wa data-wa-preset="demo" data-wa-demo="Elegant Looks salon site" href="#book">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.23-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.24-.84.82-.84 2s.86 2.33.98 2.49c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+      Book on WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Hair &amp; beauty studio</p>
+        <h1>Look good. <em>Feel even better.</em></h1>
+        <p>
+          A calm little studio for hair, nails and skin. No rush, no upselling — just good work from
+          people who do this every day, at prices you can see upfront.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-dark btn-lg" href="#book">Book an appointment</a>
+          <a class="btn btn-wa btn-lg" data-wa data-wa-preset="demo" data-wa-demo="Elegant Looks salon site" href="#book">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.23-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.24-.84.82-.84 2s.86 2.33.98 2.49c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+            Chat with us
+          </a>
+        </div>
+        <ul class="hero-meta">
+          <li>Open Tue–Sun</li>
+          <li>Walk-ins welcome</li>
+          <li>Cash, Airtel Money &amp; Mpamba</li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="frame"><span>Blantyre</span></div>
+        <div class="hero-badge">Bookings<strong>via WhatsApp</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Services &amp; prices</p>
+        <h2>What we do, and what it costs</h2>
+        <p>Sample prices for this demo. Long or thick hair can add a little. We'll always confirm before we start.</p>
+      </header>
+
+      <div class="menu reveal">
+        <div class="menu-item">
+          <div class="menu-head"><h3>Cut &amp; finish</h3><span class="dots"></span><span class="price">from MK15,000</span></div>
+          <p>Consultation, wash, cut and blow-dry — shaped to suit your face and how much time you have in the morning.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-head"><h3>Colour</h3><span class="dots"></span><span class="price">from MK35,000</span></div>
+          <p>Root touch-ups, full colour, highlights and balayage. Includes a patch test and aftercare advice.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-head"><h3>Treatments</h3><span class="dots"></span><span class="price">from MK20,000</span></div>
+          <p>Deep conditioning and repair for dry, heat-damaged or chemically treated hair.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-head"><h3>Nails</h3><span class="dots"></span><span class="price">from MK12,000</span></div>
+          <p>Manicures, pedicures, gel and simple nail art. Sterilised tools, every time.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-head"><h3>Brows &amp; lashes</h3><span class="dots"></span><span class="price">from MK8,000</span></div>
+          <p>Shaping, tinting, lash lifts and classic extensions.</p>
+        </div>
+        <div class="menu-item">
+          <div class="menu-head"><h3>Bridal &amp; events</h3><span class="dots"></span><span class="price">on request</span></div>
+          <p>Trials, group bookings and on-the-day styling. Let's chat about dates early.</p>
+        </div>
+      </div>
+
+      <p class="menu-note reveal">Not sure what you need? Send a photo on WhatsApp and we'll tell you honestly what it'll take and how long to book.</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="gallery">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Gallery</p>
+        <h2>Recent work</h2>
+        <p>A small selection — the rest lives on our social pages.</p>
+      </header>
+      <div class="gallery reveal" aria-label="Gallery of recent work">
+        <div class="tile t1"><span>Soft balayage</span></div>
+        <div class="tile t2"><span>Classic bob</span></div>
+        <div class="tile t3"><span>Full colour</span></div>
+        <div class="tile t4"><span>Gel manicure</span></div>
+        <div class="tile t5"><span>Bridal updo</span></div>
+        <div class="tile t6"><span>Lash lift</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="studio">
+    <div class="container split">
+      <div class="studio reveal">
+        <p class="eyebrow">The studio</p>
+        <h2 style="margin:12px 0 16px">Small team, familiar faces</h2>
+        <p>
+          Elegant Looks started as two chairs and a kettle. Six years later we're a four-person team in
+          the same street, still doing our own colour mixing and still remembering your usual.
+        </p>
+        <p>
+          We keep appointments generously spaced, which means less waiting for you and less rushing for
+          us. If you're running late, message us — we'd rather move things around than cut your
+          appointment short.
+        </p>
+        <ul class="facts">
+          <li>Certified colourists, all products cruelty-free</li>
+          <li>Accessible entrance and step-free treatment room</li>
+          <li>Walk-ins welcome when we have a chair free</li>
+        </ul>
+      </div>
+
+      <div class="reveal">
+        <div class="hours">
+          <h3>Opening hours</h3>
+          <ul>
+            <li><span>Monday</span><b class="closed">Closed</b></li>
+            <li><span>Tuesday – Thursday</span><b>9:00 – 18:00</b></li>
+            <li><span>Friday</span><b>9:00 – 19:30</b></li>
+            <li><span>Saturday</span><b>8:00 – 16:00</b></li>
+            <li><span>Sunday</span><b>10:00 – 14:00</b></li>
+          </ul>
+          <p class="menu-note" style="margin-top:18px">
+            Last appointment is booked one hour before closing. Public holidays may differ — check WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="book">
+    <div class="container booking">
+      <div class="booking-copy reveal">
+        <p class="eyebrow">Bookings</p>
+        <h2 style="margin:12px 0 0">Book in under a minute</h2>
+        <p>Fill in the form and we'll open WhatsApp with your details ready to send. No accounts, no waiting on hold.</p>
+        <ul class="steps">
+          <li><b>1</b><span>Tell us the service and when suits you.</span></li>
+          <li><b>2</b><span>We confirm the time and the price.</span></li>
+          <li><b>3</b><span>You get a reminder the day before.</span></li>
+        </ul>
+        <div class="hero-actions">
+          <a class="btn btn-wa" data-wa data-wa-preset="demo" data-wa-demo="Elegant Looks salon site" href="#book">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.23-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.24-.84.82-.84 2s.86 2.33.98 2.49c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+            Just message us
+          </a>
+        </div>
+      </div>
+
+      <form class="form-card reveal" id="bookingForm" novalidate>
+        <h3>Request an appointment</h3>
+        <p>We reply during opening hours, usually within an hour.</p>
+
+        <div class="form-error" id="formError" role="alert">
+          Please add your name and a contact detail so we can confirm your booking.
+        </div>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Chikondi B." />
+        </div>
+
+        <div class="field">
+          <label for="service">Service</label>
+          <select id="service" name="service">
+            <option>Cut &amp; finish</option>
+            <option>Colour</option>
+            <option>Treatment</option>
+            <option>Nails</option>
+            <option>Brows &amp; lashes</option>
+            <option>Bridal &amp; events</option>
+            <option>Not sure — please advise</option>
+          </select>
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="date">Preferred day</label>
+            <input id="date" name="date" type="text" placeholder="e.g. Friday afternoon" />
+          </div>
+          <div class="field">
+            <label for="time">Preferred time</label>
+            <input id="time" name="time" type="text" placeholder="e.g. after 3pm" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Anything else? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="notes" name="notes" placeholder="Long hair, previous colour, allergies…"></textarea>
+        </div>
+
+        <button class="btn btn-wa btn-lg" type="submit">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.23-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.24-.84.82-.84 2s.86 2.33.98 2.49c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+          Send booking on WhatsApp
+        </button>
+        <p class="form-note">This opens WhatsApp with your details filled in — nothing is sent until you press send.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-inner">
+    <div class="cols">
+      <div>
+        <p class="logo">Elegant <em>Looks</em></p>
+        <p>A hair and beauty studio for people who'd rather not spend their whole Saturday in a salon.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Cut &amp; finish</a></li>
+          <li><a href="#services">Colour</a></li>
+          <li><a href="#services">Treatments</a></li>
+          <li><a href="#services">Nails</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>Blantyre city centre</li>
+          <li>Tue–Sun, see hours</li>
+          <li><a href="#book">Request a booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a data-wa data-wa-preset="demo" data-wa-demo="Elegant Looks salon site" href="#book">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p>Elegant Looks is a fictional demo built by Nexus Labs.</p>
+      <p><a href="../index.html">See more Nexus Labs work →</a></p>
+    </div>
+  </div>
+</footer>
+
+<a class="btn btn-wa" data-wa data-wa-preset="demo" data-wa-demo="Elegant Looks salon site" href="#book"
+   style="position:fixed;right:clamp(14px,3vw,26px);bottom:clamp(14px,3vw,26px);z-index:60;box-shadow:0 16px 34px -12px rgba(37,211,102,.7);margin-bottom:env(safe-area-inset-bottom)"
+   aria-label="Book on WhatsApp">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2m0 18.15a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.23-8.23 4.54 0 8.23 3.69 8.23 8.23s-3.69 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.44.12-.14.16-.25.25-.41.08-.17.04-.31-.03-.44-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.42.06-.64.31-.22.24-.84.82-.84 2s.86 2.33.98 2.49c.12.16 1.69 2.58 4.1 3.62.57.25 1.02.39 1.37.5.58.19 1.1.16 1.52.1.46-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+  Book now
+</a>
+
+<script src="../script.js" defer></script>
+<script>
+(function () {
+  "use strict";
+
+  var form = document.getElementById("bookingForm");
+  var error = document.getElementById("formError");
+
+  function digits(value) {
+    return String(value || "").replace(/[^\d]/g, "");
+  }
+
+  function buildMessage(data) {
+    var lines = [
+      "[Demo booking from the Elegant Looks sample site]",
+      "Hi Elegant Looks — I'd like to book an appointment.",
+      "",
+      "Name: " + data.name,
+      "Service: " + data.service
+    ];
+    if (data.date) lines.push("Preferred day: " + data.date);
+    if (data.time) lines.push("Preferred time: " + data.time);
+    if (data.notes) lines.push("Notes: " + data.notes);
+    return lines.join("\n");
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var config = window.NEXUS_LABS_CONFIG || {};
+    var data = {
+      name: document.getElementById("name").value.trim(),
+      service: document.getElementById("service").value,
+      date: document.getElementById("date").value.trim(),
+      time: document.getElementById("time").value.trim(),
+      notes: document.getElementById("notes").value.trim()
+    };
+
+    if (!data.name) {
+      error.classList.add("show");
+      document.getElementById("name").focus();
+      return;
+    }
+    error.classList.remove("show");
+
+    var text = encodeURIComponent(buildMessage(data));
+    var number = digits(config.whatsapp);
+
+    if (number) {
+      window.open("https://wa.me/" + number + "?text=" + text, "_blank", "noopener");
+    } else {
+      // No WhatsApp number configured yet — fall back to email so nothing breaks.
+      window.location.href = "mailto:" + (config.email || "") +
+        "?subject=" + encodeURIComponent("Booking request — Elegant Looks") + "&body=" + text;
+    }
+  });
+})();
+</script>
+</body>
+</html>

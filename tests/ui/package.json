@@ -1,0 +1,13 @@
+{
+  "name": "nexus-ui-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Screen tests for Nexus Dev Hub. Test-only; the website itself has no dependencies.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
